@@ -1,0 +1,6 @@
+D:\SOLO-0616-2\04-cnc-toolpath-desktop\src-tauri\target\debug\deps\same_file-925606fc414ec6db.d: C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\same-file-1.0.6\src\lib.rs C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\same-file-1.0.6\src\win.rs
+
+D:\SOLO-0616-2\04-cnc-toolpath-desktop\src-tauri\target\debug\deps\libsame_file-925606fc414ec6db.rmeta: C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\same-file-1.0.6\src\lib.rs C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\same-file-1.0.6\src\win.rs
+
+C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\same-file-1.0.6\src\lib.rs:
+C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\same-file-1.0.6\src\win.rs:

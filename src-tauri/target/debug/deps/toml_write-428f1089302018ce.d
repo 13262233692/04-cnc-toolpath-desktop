@@ -1,0 +1,11 @@
+D:\SOLO-0616-2\04-cnc-toolpath-desktop\src-tauri\target\debug\deps\toml_write-428f1089302018ce.d: C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\lib.rs C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\key.rs C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\string.rs C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\value.rs C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\write.rs
+
+D:\SOLO-0616-2\04-cnc-toolpath-desktop\src-tauri\target\debug\deps\libtoml_write-428f1089302018ce.rlib: C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\lib.rs C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\key.rs C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\string.rs C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\value.rs C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\write.rs
+
+D:\SOLO-0616-2\04-cnc-toolpath-desktop\src-tauri\target\debug\deps\libtoml_write-428f1089302018ce.rmeta: C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\lib.rs C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\key.rs C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\string.rs C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\value.rs C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\write.rs
+
+C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\lib.rs:
+C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\key.rs:
+C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\string.rs:
+C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\value.rs:
+C:\Users\ZhuanZ\.cargo\registry\src\mirrors.aliyun.com-0671735e7cc7f5e7\toml_write-0.1.2\src\write.rs:

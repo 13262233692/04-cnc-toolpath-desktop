@@ -1,0 +1,32 @@
+[package]
+name = "cnc-toolpath-controller"
+version = "0.1.0"
+description = "CNC Toolpath Control Desktop Software"
+authors = ["CNC Control Team"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.5", features = [
+  "dialog-message", "dialog-open", "dialog-save",
+  "fs-read-dir", "fs-read-file", "fs-write-file",
+  "path-all", "shell-open",
+  "window-close", "window-hide", "window-maximize",
+  "window-minimize", "window-show", "window-start-dragging",
+  "window-unmaximize", "window-unminimize"
+] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.35", features = ["full"] }
+serialport = { version = "4.3", default-features = false, features = ["serde"] }
+thiserror = "1.0"
+regex = "1.10"
+lazy_static = "1.4"
+log = "0.4"
+env_logger = "0.11"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
