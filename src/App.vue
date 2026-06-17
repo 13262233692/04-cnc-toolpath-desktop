@@ -48,6 +48,8 @@
           :is-paused="isPaused"
           :delay="sendDelay"
           @update:delay="updateDelay"
+          :status="serialStatus"
+          @update:timeout="updateTimeout"
         />
       </aside>
 
@@ -136,7 +138,25 @@ const isPaused = ref(false)
 const showRapid = ref(true)
 const showGrid = ref(true)
 const sendDelay = ref(50)
+const sendTimeout = ref(5000)
 const currentLine = ref(-1)
+
+const serialStatus = reactive({
+  event_type: '',
+  connection_state: 'disconnected',
+  flow_state: 'idle',
+  queue_size: 0,
+  queue_capacity: 500,
+  window_size: 1,
+  in_flight: 0,
+  current_line: 0,
+  total_lines: 0,
+  last_ack: null,
+  last_error: null,
+  ok_count: 0,
+  error_count: 0,
+  retry_count: 0,
+})
 
 const serialPorts = ref([])
 const serialConfig = reactive({
@@ -172,6 +192,7 @@ const codeEditor = ref(null)
 const totalLines = computed(() => gcodeLines.value.length)
 
 let unlistenProgress = null
+let unlistenStatus = null
 
 onMounted(async () => {
   await refreshPorts()
@@ -180,10 +201,26 @@ onMounted(async () => {
     currentLine.value = data.line_index
     isSending.value = true
   })
+  unlistenStatus = await listen('serial-status', (event) => {
+    const data = event.payload
+    Object.assign(serialStatus, data)
+    isPortOpen.value = data.connection_state === 'connected'
+    if (data.flow_state === 'sending') {
+      isSending.value = true
+      isPaused.value = false
+    } else if (data.flow_state === 'paused') {
+      isSending.value = true
+      isPaused.value = true
+    } else {
+      isSending.value = false
+      isPaused.value = false
+    }
+  })
 })
 
 onUnmounted(() => {
   if (unlistenProgress) unlistenProgress()
+  if (unlistenStatus) unlistenStatus()
 })
 
 async function refreshPorts() {
@@ -259,6 +296,10 @@ function applyParseResult(result) {
 
 function updateDelay(val) {
   sendDelay.value = val
+}
+
+function updateTimeout(val) {
+  sendTimeout.value = val
 }
 
 async function startSend() {

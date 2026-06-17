@@ -3,7 +3,7 @@ mod serial;
 mod state;
 
 use serde::{Deserialize, Serialize};
-use state::AppState;
+use state::{AppState, SerialController, SerialStatusEvent};
 use std::sync::{Arc, Mutex};
 use std::sync::atomic::AtomicBool;
 use tauri::Manager;
@@ -26,13 +26,20 @@ pub struct SerialConfig {
 
 fn main() {
     env_logger::init();
-    let (tx, rx) = mpsc::channel::<LineProgress>(1000);
+
+    let (line_tx, line_rx) = mpsc::channel::<LineProgress>(2000);
+    let (status_tx, status_rx) = mpsc::channel::<SerialStatusEvent>(512);
+
+    let controller = Arc::new(SerialController {
+        worker_handle: Mutex::new(None),
+        cmd_tx: Mutex::new(None),
+        is_connected: Arc::new(AtomicBool::new(false)),
+    });
+
     let state = AppState {
-        serial_port: Arc::new(Mutex::new(None)),
-        line_sender: Mutex::new(Some(tx)),
-        send_task: Mutex::new(None),
-        is_paused: Arc::new(AtomicBool::new(false)),
-        is_stopped: Arc::new(AtomicBool::new(false)),
+        serial: Arc::clone(&controller),
+        line_sender: Mutex::new(Some(line_tx)),
+        status_sender: Mutex::new(Some(status_tx)),
     };
 
     tauri::Builder::default()
@@ -50,12 +57,23 @@ fn main() {
         ])
         .setup(|app| {
             let app_handle = app.handle();
+
+            let app_handle_clone = app_handle.clone();
             tauri::async_runtime::spawn(async move {
-                let mut rx = rx;
+                let mut rx = line_rx;
                 while let Some(progress) = rx.recv().await {
-                    let _ = app_handle.emit_all("line-progress", &progress);
+                    let _ = app_handle_clone.emit_all("line-progress", &progress);
                 }
             });
+
+            let app_handle_clone2 = app_handle.clone();
+            tauri::async_runtime::spawn(async move {
+                let mut rx = status_rx;
+                while let Some(status) = rx.recv().await {
+                    let _ = app_handle_clone2.emit_all("serial-status", &status);
+                }
+            });
+
             Ok(())
         })
         .run(tauri::generate_context!())
