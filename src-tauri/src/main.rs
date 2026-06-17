@@ -1,6 +1,7 @@
 mod gcode;
 mod serial;
 mod state;
+mod kinematics;
 
 use serde::{Deserialize, Serialize};
 use state::{AppState, SerialController, SerialStatusEvent};
@@ -8,6 +9,7 @@ use std::sync::{Arc, Mutex};
 use std::sync::atomic::AtomicBool;
 use tauri::Manager;
 use tokio::sync::mpsc;
+use kinematics::MachineConfig;
 
 #[derive(Clone, Serialize, Deserialize)]
 pub struct LineProgress {
@@ -40,12 +42,17 @@ fn main() {
         serial: Arc::clone(&controller),
         line_sender: Mutex::new(Some(line_tx)),
         status_sender: Mutex::new(Some(status_tx)),
+        machine_config: Mutex::new(MachineConfig::default()),
     };
 
     tauri::Builder::default()
         .manage(state)
         .invoke_handler(tauri::generate_handler![
             gcode::parse_gcode_file,
+            gcode::get_machine_config,
+            gcode::set_machine_config,
+            gcode::convert_3axis_to_5axis,
+            gcode::export_five_axis_gcode,
             serial::list_serial_ports,
             serial::open_serial_port,
             serial::close_serial_port,

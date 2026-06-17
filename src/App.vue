@@ -15,6 +15,14 @@
           <button class="btn" :class="{ 'btn-success': isPortOpen, 'btn-default': !isPortOpen }" @click="refreshPorts">
             <span class="btn-icon">🔄</span> 刷新端口
           </button>
+          <button
+            class="btn mode-switch"
+            :class="{ 'btn-accent': rightMode === 'fiveaxis' }"
+            @click="rightMode = rightMode === 'editor' ? 'fiveaxis' : 'editor'"
+          >
+            <span class="btn-icon">{{ rightMode === 'editor' ? '🔀' : '📝' }}</span>
+            {{ rightMode === 'editor' ? '切换到五轴后处理' : '切换到代码编辑器' }}
+          </button>
         </div>
       </div>
       <div class="header-right">
@@ -95,11 +103,20 @@
 
       <aside class="sidebar-right">
         <CodeEditor
+          v-show="rightMode === 'editor'"
           :lines="gcodeLines"
           :current-line="currentLine"
           :raw-text="rawGcodeText"
           @line-click="onLineClick"
           ref="codeEditor"
+        />
+        <FiveAxisPanel
+          v-show="rightMode === 'fiveaxis'"
+          :gcode-lines="gcodeLines"
+          :is-port-open="isPortOpen"
+          @send-fiveaxis="sendFiveAxisLines"
+          @config-updated="onMachineConfigUpdated"
+          class="fiveaxis-wrap"
         />
       </aside>
     </main>
@@ -131,6 +148,7 @@ import { listen } from '@tauri-apps/api/event'
 import ToolpathViewer from './components/ToolpathViewer.vue'
 import CodeEditor from './components/CodeEditor.vue'
 import SerialPanel from './components/SerialPanel.vue'
+import FiveAxisPanel from './components/FiveAxisPanel.vue'
 
 const isPortOpen = ref(false)
 const isSending = ref(false)
@@ -140,6 +158,7 @@ const showGrid = ref(true)
 const sendDelay = ref(50)
 const sendTimeout = ref(5000)
 const currentLine = ref(-1)
+const rightMode = ref('editor')
 
 const serialStatus = reactive({
   event_type: '',
@@ -358,6 +377,30 @@ function onLineClick(lineIndex) {
   currentLine.value = lineIndex
 }
 
+async function sendFiveAxisLines(fiveAxisLines) {
+  if (!isPortOpen.value) {
+    alert('请先连接串口')
+    return
+  }
+  try {
+    currentLine.value = -1
+    isSending.value = true
+    isPaused.value = false
+    await invoke('send_gcode_stream', {
+      lines: fiveAxisLines,
+      delayMs: sendDelay.value,
+      startLine: currentLine.value + 1,
+    })
+  } catch (e) {
+    alert('发送五轴 G 代码失败: ' + e)
+    isSending.value = false
+  }
+}
+
+function onMachineConfigUpdated(cfg) {
+  console.log('机床参数已更新:', cfg)
+}
+
 watch(currentLine, (newVal) => {
   if (newVal >= totalLines.value - 1) {
     isSending.value = false
@@ -452,6 +495,15 @@ watch(currentLine, (newVal) => {
 
 .btn-default {
   background: #0f3460;
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+  color: white;
+}
+
+.mode-switch {
+  border: 1px solid rgba(240, 147, 251, 0.3);
 }
 
 .btn-icon {

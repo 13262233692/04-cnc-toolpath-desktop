@@ -4,11 +4,13 @@ use std::sync::atomic::AtomicBool;
 use tokio::sync::mpsc::Sender;
 use tauri::async_runtime::JoinHandle as TauriJoinHandle;
 use crate::LineProgress;
+use crate::kinematics::MachineConfig;
 
 pub struct AppState {
     pub serial: Arc<SerialController>,
     pub line_sender: Mutex<Option<Sender<LineProgress>>>,
     pub status_sender: Mutex<Option<Sender<SerialStatusEvent>>>,
+    pub machine_config: Mutex<MachineConfig>,
 }
 
 pub struct SerialController {
